@@ -19,7 +19,7 @@ Everything that is not a type of syntax is straight up raw text.
 
 Variables are used with the following syntax:
 
-```python
+```ruby
 ${foo}
 ```
 
@@ -48,19 +48,19 @@ Arrays are however very strange compared to Strings. Array functions similarly t
 
 Here is an examples:
 
-```python
+```ruby
 PARAMS = ["foo", "bar", "baz"]
 ```
 
 We will use `PARAMS` in the following examples. Below is what a syntax file row could look like.
 
-```python
+```ruby
 ${PARAMS}: parameter description
 ```
 
 Here the row is first duplicated three times, as many times as the number of elements there is in `PARAMS`. As shown below.
 
-```python
+```ruby
 ${PARAMS}: parameter description
 ${PARAMS}: parameter description
 ${PARAMS}: parameter description
@@ -68,7 +68,7 @@ ${PARAMS}: parameter description
 
 Then each of the variables gets their representative index of `PARAMS`'s value.
 
-```python
+```ruby
 foo: parameter description
 bar: parameter description
 baz: parameter description
@@ -80,19 +80,19 @@ When multiple arrays are present in the same row, the others do not copy the row
 
 An example to show what this means:
 
-```python
+```ruby
 PARAMS = ["foo", "bar", "baz"]
 ```
 
 As previously we will use `PARAMS` on the examples below.
 
-```python
+```ruby
 ${PARAMS}: parameter ${PARAMS}
 ```
 
 The first `PARAMS` copies the row its length as normal.
 
-```python
+```ruby
 ${PARAMS}: parameter ${PARAMS}
 ${PARAMS}: parameter ${PARAMS}
 ${PARAMS}: parameter ${PARAMS}
@@ -100,7 +100,7 @@ ${PARAMS}: parameter ${PARAMS}
 
 Then the first variable on each row gets their representative index of `PARAMS`'s value.
 
-```python
+```ruby
 foo: parameter ${PARAMS}
 bar: parameter ${PARAMS}
 baz: parameter ${PARAMS}
@@ -108,7 +108,7 @@ baz: parameter ${PARAMS}
 
 Then the second variable on each row gets their representative index of `PARAMS`'s value.
 
-```python
+```ruby
 foo: parameter foo
 bar: parameter bar
 baz: parameter baz
@@ -129,7 +129,7 @@ See all available functions [here](https://github.com/Torphage/EasyDoc/wiki/Vari
 
 Functions can be used as shown below:
 
-```python
+```ruby
 foo = ["one", "sheep", "i"]
 
 ${reverse(foo)} => ["i", "sheep", "one"]
@@ -137,13 +137,13 @@ ${reverse(foo)} => ["i", "sheep", "one"]
 
 Here is an examples of what `align` does:
 
-```python
+```ruby
 foo = ["one", "sheep", "i"]
 
 ${foo} have different length but ${align(foo)} the text now aligned
 ```
 
-```python
+```ruby
 one have different length but    the text now aligned
 sheep have different length but  the text now aligned
 i have different length but      the text now aligned
@@ -163,7 +163,7 @@ See all available properties [here](https://github.com/Torphage/EasyDoc/wiki/Var
 
 Properties are used after the wanted value separated by a dot. The following variable gets the length of foo.
 
-```python
+```ruby
 foo = ["one", "sheep", "i"]
 
 ${foo.length} => 3
@@ -171,7 +171,7 @@ ${foo.length} => 3
 
 This property instead gets the individual elements length put into one list:
 
-```python
+```ruby
 foo = ["one", "sheep", "i"]
 
 ${foo.each_length} => [3, 5, 1]
@@ -187,7 +187,7 @@ Placeholders are tabstops with a value. They can be tabbed through, each with it
 
 Placeholder's syntax:
 
-```python
+```ruby
 $[foo]
 ```
 
@@ -199,7 +199,7 @@ $[foo]
 
 Repeater is a syntax that repeats everything within it a set number of times. Repeater follow a syntax like:
 
-```python
+```ruby
 $<number>(foo)$
 ```
 
@@ -211,7 +211,7 @@ where `number` is the number of times to repeat and `foo` is what to repeat.
 
 * All of the _variables_ are taken care of before the _placeholders_ and _repeaters_. So you can use this knowledge to make some smart things. You can for example use variables inside _placeholders_ and _repeaters_ like:
 
-```python
+```ruby
 foo = "test"
 
 $[${foo}] => $[test]
