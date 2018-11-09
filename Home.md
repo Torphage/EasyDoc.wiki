@@ -1,1 +1,1 @@
-* 
+* [Template Syntax](https://github.com/Torphage/EasyDoc/wiki/Template-Syntax)
