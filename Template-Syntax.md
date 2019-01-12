@@ -12,6 +12,8 @@
   * [Basics](#Placeholder-Basics)
 * [Repeaters](#Repeaters)
   * [Basics](#Repeater-Basics)
+* [Error Handlers](#Error-Handlers)
+  * [Basics](#Error-Handlers-Basics)
 * [Escape Character](#Escape-Characters)
 * [Tips](#Tips)
 
@@ -224,6 +226,18 @@ $<number>(foo)$
 where `number` is the number of times to repeat and `foo` is what to repeat.
 
 `number` mush always be an Integer
+
+## Error Handlers
+
+Error Handler is a syntax that avoid a chosen partion of a code if any variables inside fails to be defined. Error Handler follow a syntax like: 
+
+```typescript
+$|
+${PARAMS}
+|$
+```
+
+where `PARAMS` is a variable that can not be defined in the snippets current location. Everything in betweenn `$|` and `|$` is what would be ignored in the outcome if the content it holds fails. If however it succeed the `$|` and `|$` will simply be removed from the output.
 
 ## Escape Characters
 
