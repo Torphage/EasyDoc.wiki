@@ -19,7 +19,7 @@
 
 ## Overview
 
-There are 3 main types of syntax: [Variables](#Variables), [Placeholders](#Placeholders) and [Repeaters](#Repeaters). These types adjust the documentation in different aspects.
+There are 4 main types of syntax: [Variables](#Variables), [Placeholders](#Placeholders), [Repeaters](#Repeaters) and [Error Handlers](#Error-Handlers). These types adjust the documentation in different aspects.
 
 
 Everything that is not a type of syntax is read as raw text. (Syntaxes that are escaped will be read as raw text as well).
@@ -241,7 +241,7 @@ where `PARAMS` is a variable that can not be defined in the snippets current loc
 
 ## Escape Characters
 
-Every syntax starts with a `$`. If you want to use the format of any syntax without wanting the program to count it as one of the 3 main syntax types you have to escape text. This is done by placing a `\` before a `$` that initiates a syntax type. Every other `\` used in the template file behaves just as any other normal character. To clarify, here is an example:
+Every syntax starts with a `$`. If you want to use the format of any syntax without wanting the program to count it as one of the 4 main syntax types you have to escape text. This is done by placing a `\` before a `$` that initiates a syntax type. Every other `\` used in the template file behaves just as any other normal character. To clarify, here is an example:
 
 ```
 foo = "Hello, World"!
