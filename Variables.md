@@ -2,7 +2,7 @@
 
 What variables that are available to use depends on what documentation type the configuration is set to.
 
-* Function
+* [Function](#Function)
   * [All](#All)
   * [Cpp](#Cpp)
   * [Haskell](#Haskell)
@@ -10,6 +10,8 @@ What variables that are available to use depends on what documentation type the 
   * [Python](#Python)
   * [Ruby](#Ruby)
   * [Typescript](#Typescript)
+* [Block](#Block)
+* [Notes](#Notes)
 
 ## `Function`
 
